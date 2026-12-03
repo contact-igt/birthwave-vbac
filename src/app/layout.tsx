@@ -5,6 +5,8 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { QuickActions } from "@/components/QuickActions";
 import "./globals.css";
 
+const metaPixelId = "1387940653303189";
+
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
@@ -64,6 +66,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           `,
         }}
       />
+      <Script id="meta-pixel" strategy="afterInteractive">
+        {`
+          !function(f,b,e,v,n,t,s) {
+            if(f.fbq)return;
+            n=f.fbq=function(){
+              n.callMethod ? n.callMethod.apply(n,arguments) : n.queue.push(arguments);
+            };
+            if(!f._fbq)f._fbq=n;
+            n.push=n;
+            n.loaded=!0;
+            n.version='2.0';
+            n.queue=[];
+            t=b.createElement(e);
+            t.async=!0;
+            t.src=v;
+            s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s);
+          }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', '${metaPixelId}');
+          fbq('track', 'PageView');
+        `}
+      </Script>
       <body className="min-h-full flex flex-col bg-cream text-ink pb-24 xl:pb-0 overflow-x-hidden max-w-full relative">
         <noscript>
           <iframe
@@ -71,6 +95,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element -- Meta's tracking endpoint requires a direct request. */}
+          <img
+            src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+            width="1"
+            height="1"
+            alt=""
+            style={{ display: "none" }}
           />
         </noscript>
         {children}
