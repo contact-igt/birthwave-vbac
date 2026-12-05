@@ -94,7 +94,7 @@ export function EnquiryForm({ defaultService, compact = false }: { defaultServic
     <form
       id="contact-form"
       onSubmit={handleSubmit}
-      className={`relative scroll-mt-[100px] grid w-full max-w-full box-border ${compact ? "gap-3 rounded-[24px] border border-border bg-white p-5 shadow-[0_16px_48px_rgba(46,36,33,0.09)]" : "gap-4 rounded-[24px] border border-border bg-white p-5 sm:p-8"} overflow-hidden`}
+      className={`relative scroll-mt-[100px] grid w-full max-w-full box-border ${compact ? "gap-3 rounded-[24px] border border-border bg-white p-5 sm:p-6" : "gap-4 rounded-[24px] border border-border bg-white p-5 sm:p-8"} overflow-hidden`}
     >
       {/* Honeypot — hidden from real users, bots often fill every field */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -110,7 +110,7 @@ export function EnquiryForm({ defaultService, compact = false }: { defaultServic
         />
       </div>
 
-      <div className={`grid w-full min-w-0 max-w-full gap-4 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
+      <div className="grid w-full min-w-0 max-w-full gap-3 sm:grid-cols-2">
         <label className="flex w-full min-w-0 max-w-full flex-col gap-1.5">
           <span className="text-sm font-semibold text-ink">Name</span>
           <input
@@ -118,7 +118,7 @@ export function EnquiryForm({ defaultService, compact = false }: { defaultServic
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={`w-full min-w-0 max-w-full box-border ${compact ? "min-h-10 text-sm" : "min-h-11 text-base"} rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown`}
+            className="w-full min-w-0 max-w-full box-border min-h-11 rounded-xl border border-border bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-brown"
           />
           {fieldErrors.name && <span className="text-xs text-coral">{fieldErrors.name}</span>}
         </label>
@@ -129,7 +129,7 @@ export function EnquiryForm({ defaultService, compact = false }: { defaultServic
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className={`w-full min-w-0 max-w-full box-border ${compact ? "min-h-10 text-sm" : "min-h-11 text-base"} rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown`}
+            className="w-full min-w-0 max-w-full box-border min-h-11 text-base rounded-xl border border-border bg-cream px-4 text-ink outline-none transition-colors focus:border-brown"
           />
           {fieldErrors.phone && (
             <span className="text-xs text-coral">{fieldErrors.phone}</span>
@@ -192,7 +192,7 @@ export function EnquiryForm({ defaultService, compact = false }: { defaultServic
       <button
         type="submit"
         disabled={status === "submitting"}
-        className={`mt-1 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brown px-7 ${compact ? "text-sm" : "text-[15px]"} font-semibold text-white transition-all duration-150 hover:bg-brown-600 active:scale-[0.98] active:bg-brown-700 disabled:opacity-60 disabled:active:scale-100`}
+        className="mt-1 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brown px-7 text-[15px] font-semibold text-white transition-colors hover:bg-brown-600 disabled:opacity-60"
       >
         {status === "submitting" ? "Sending…" : "Send Enquiry"}
       </button>
@@ -220,9 +220,9 @@ export function EnquiryForm({ defaultService, compact = false }: { defaultServic
         </div>
       )}
 
-      <p className="text-xs text-muted">
+      {!compact && <p className="text-xs text-muted">
         Prefer to call? {site.phone}.
-      </p>
+      </p>}
     </form>
   );
 }

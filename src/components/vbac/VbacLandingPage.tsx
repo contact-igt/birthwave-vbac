@@ -276,29 +276,13 @@ export function VbacLandingPage() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="relative mx-auto flex h-[380px] w-full max-w-lg items-center justify-center overflow-hidden rounded-[32px] bg-blush p-3.5 sm:h-[460px] sm:p-4 shadow-[0_12px_40px_rgba(46,36,33,0.06)] border border-border/70">
-              <div className="relative h-full w-full overflow-hidden rounded-[24px]">
-                <Image
-                  src="/images/birthwave/birthwave-childbirth-workshop-02.png"
-                  alt="Birth preparation and VBAC consultation at Birthwave"
-                  fill
-                  sizes="(min-width: 1280px) 500px, 90vw"
-                  className="object-cover object-center"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-white/95 backdrop-blur-md p-3.5 border border-white/40 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose/15 text-rose">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </span>
-                    <div>
-                      <p className="text-[13.5px] font-bold text-ink">Obstetrician-Led Assessment</p>
-                      <p className="text-[12px] text-muted">Evidence-based planning guided by RCOG &amp; ACOG</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="mx-auto w-full max-w-lg rounded-[28px] border border-rose/20 bg-blush p-3 sm:p-4">
+              <h2 className="mb-3 px-3 pt-2 font-display text-xl font-bold text-ink sm:text-2xl">
+                Request an appointment
+              </h2>
+              <Suspense fallback={<div className="h-[500px] animate-pulse rounded-[24px] bg-white/80" />}>
+                <EnquiryForm defaultService="vbac" compact />
+              </Suspense>
             </div>
           </Reveal>
         </Container>
