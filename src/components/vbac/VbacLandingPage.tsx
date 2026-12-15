@@ -329,11 +329,11 @@ export function VbacLandingPage() {
                 <div className="relative overflow-hidden rounded-[30px] border border-border/80 bg-blush p-3 sm:p-4 shadow-[0_16px_44px_rgba(46,36,33,0.08)]">
                   <div className="relative h-[360px] sm:h-[430px] w-full overflow-hidden rounded-[22px]">
                     <Image
-                      src="/images/doctorwithchild.webp"
-                      alt="Doctor with newborn child at Birthwave"
+                      src="/images/banner/image10.jpg.jpeg"
+                      alt="Birthwave obstetrician and maternity care team in an operating room"
                       fill
                       sizes="(min-width: 1024px) 500px, 90vw"
-                      className="object-cover object-center"
+                      className="object-cover object-[70%_36%]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
